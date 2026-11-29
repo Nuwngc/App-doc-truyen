@@ -205,11 +205,19 @@ async fn fetch_chapters(
         state.supabase_url, id_list
     );
 
-    let res = state
+    // Key mới (sb_secret_...) không phải JWT → chỉ gửi qua header `apikey`.
+    // Key cũ (service_role, dạng eyJ...) vẫn gửi thêm Authorization như trước.
+    let mut req = state
         .http
         .get(&url)
-        .header("apikey", &state.supabase_service_key)
-        .header("Authorization", format!("Bearer {}", state.supabase_service_key))
+        .header("apikey", &state.supabase_service_key);
+    if state.supabase_service_key.starts_with("eyJ") {
+        req = req.header(
+            "Authorization",
+            format!("Bearer {}", state.supabase_service_key),
+        );
+    }
+    let res = req
         .send()
         .await
         .map_err(|e| (StatusCode::BAD_GATEWAY, format!("Supabase request failed: {e}")))?;
