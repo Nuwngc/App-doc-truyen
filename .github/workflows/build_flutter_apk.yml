@@ -1,0 +1,50 @@
+name: Build Flutter Android APK
+
+on:
+  push:
+    branches: [ "main" ]
+    paths:
+      - "app/**"
+  workflow_dispatch:
+
+jobs:
+  build-apk:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 1. Tải mã nguồn
+        uses: actions/checkout@v4
+
+      - name: 2. Cài đặt Java 17
+        uses: actions/setup-java@v4
+        with:
+          distribution: 'temurin'
+          java-version: '17'
+
+      - name: 3. Cài đặt Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: 'stable'
+          cache: true
+
+      - name: 4. Tạo khung Android (repo chưa có thư mục android/) & cấp quyền Internet
+        working-directory: ./app
+        run: |
+          flutter create --platforms=android --org com.tutientruyen --project-name tu_tien_truyen .
+          MANIFEST=android/app/src/main/AndroidManifest.xml
+          sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET"/>\n    <application android:usesCleartextTraffic="true"#' "$MANIFEST"
+
+      - name: 5. Tải thư viện & Build APK Release
+        working-directory: ./app
+        run: |
+          flutter pub get
+          flutter build apk --release \
+            --dart-define=SUPABASE_URL=${{ secrets.SUPABASE_URL }} \
+            --dart-define=SUPABASE_ANON_KEY=${{ secrets.SUPABASE_ANON_KEY }} \
+            --dart-define=AUDIO_API_URL=${{ secrets.AUDIO_API_URL }}
+
+      - name: 6. Upload APK Artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: tu-tien-truyen-apk
+          path: app/build/app/outputs/flutter-apk/app-release.apk

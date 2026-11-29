@@ -1,11 +1,18 @@
-# Python
-backend/__pycache__/
-backend/audio_cache/
-*.pyc
-.env
+# Flutter / Dart
+app/.dart_tool/
+app/.flutter-plugins
+app/.flutter-plugins-dependencies
+app/.packages
+app/build/
+app/.pub-cache/
 
-# Flutter
-flutter_app/.dart_tool/
-flutter_app/build/
-flutter_app/.flutter-plugins
-flutter_app/.flutter-plugins-dependencies
+# Rust
+backend-rust/target/
+backend-rust/audio_cache/
+backend-rust/.env
+
+# OS / IDE
+.DS_Store
+.vscode/
+.idea/
+*.log

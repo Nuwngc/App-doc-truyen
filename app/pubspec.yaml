@@ -1,0 +1,23 @@
+name: tu_tien_truyen
+description: Ứng dụng đọc & nghe truyện Tu Tiên (Flutter + Supabase + Rust TTS).
+publish_to: 'none'
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.3.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  supabase_flutter: ^2.8.0
+  dio: ^5.7.0
+  just_audio: ^0.9.42
+  path_provider: ^2.1.5
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
