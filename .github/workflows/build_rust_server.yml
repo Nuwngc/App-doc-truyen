@@ -33,11 +33,14 @@ jobs:
           username: ${{ github.actor }}
           password: ${{ secrets.GITHUB_TOKEN }}
 
-      - name: 5. Build & Push Docker Image
+      - name: 5. Đặt tên image (Docker bắt buộc chữ thường)
+        run: echo "IMAGE=ghcr.io/${GITHUB_REPOSITORY,,}/tts-server:latest" >> "$GITHUB_ENV"
+
+      - name: 6. Build & Push Docker Image
         uses: docker/build-push-action@v6
         with:
           context: ./backend-rust
           push: true
-          tags: ghcr.io/${{ github.repository }}/tts-server:latest
+          tags: ${{ env.IMAGE }}
           cache-from: type=gha
           cache-to: type=gha,mode=max
